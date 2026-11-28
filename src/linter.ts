@@ -34,20 +34,26 @@ let nixDiagnostics: vscode.DiagnosticCollection | null = null;
  * @param text The output from nix-instantiate stderr
  * @return All matches of pattern in text.
  */
-const getErrors = (text: string): ReadonlyArray<LintErrorType> => {
+export const getErrors = (text: string): ReadonlyArray<LintErrorType> => {
   const results = [];
-  // matches both syntax error messages, like:
+  // Nix 2.4 and later print the position on the next line, after a blank
+  // line up to at least 2.18. The message can name another position, like:
+  // `error: attribute 'a' already defined at /home/foo/bar/shell.nix:2:3`
+  // `       at /home/foo/bar/shell.nix:3:3:`
+  // Nix 2.3 prints it on the same line, for syntax error messages, like:
   // `error: syntax error, unexpected ']', expecting ';', at /home/foo/bar/shell.nix:19:3`
   // as well as symbol error messages, like
   // `error: undefined variable 'openjdk' at /home/foo/bar/shell.nix:14:5`
-  const pattern = /^error: (.+) at .+:(\d+):(\d+)$/gm;
+  const pattern =
+    /^error: (.+)(?:\n\s+at .+:(\d+):(\d+):| at .+:(\d+):(\d+))$/gm;
   // We need to loop through the regexp here, so a let is required
   let match = pattern.exec(text);
   while (match !== null) {
+    // Nix 2.4+ fills groups 2 and 3, and Nix 2.3 fills groups 4 and 5
     results.push({
       msg: match[1],
-      row: Number.parseInt(match[2], 10),
-      col: Number.parseInt(match[3], 10),
+      row: Number.parseInt(match[2] ?? match[4], 10),
+      col: Number.parseInt(match[3] ?? match[5], 10),
     });
     match = pattern.exec(text);
   }
@@ -61,14 +67,16 @@ const getErrors = (text: string): ReadonlyArray<LintErrorType> => {
  * @param output The error output from shell.
  * @return An array of all diagnostics
  */
-const shellOutputToDiagnostics = (
+export const shellOutputToDiagnostics = (
   document: TextDocument,
   output: string,
 ): ReadonlyArray<Diagnostic> => {
   const diagnostics: Array<Diagnostic> = [];
   for (const err of getErrors(output)) {
+    // An error at column 1 would start at character -1, which VS Code rejects
+    const start = Math.max(err.col - 2, 0);
     const range = document.validateRange(
-      new vscode.Range(err.row - 1, err.col - 2, err.row - 1, err.col + 2),
+      new vscode.Range(err.row - 1, start, err.row - 1, err.col + 2),
     );
     const diagnostic = new Diagnostic(range, err.msg);
     diagnostic.source = "nix";
