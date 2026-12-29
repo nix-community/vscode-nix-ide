@@ -62,7 +62,7 @@
 #                                     ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
 #                                      ^^^^ source.nix string.unquoted.path.nix
 #                                          ^ source.nix punctuation.terminator.bind.nix
->  division = a.${foo}/b.${bar};
+>  division = a.${foo} / b.${bar};
 #^^ source.nix
 #  ^^^^^^^^ source.nix entity.other.attribute-name.multipart.nix
 #          ^ source.nix
@@ -73,13 +73,30 @@
 #               ^^ source.nix meta.embedded punctuation.section.embedded.begin.nix
 #                 ^^^ source.nix meta.embedded variable.parameter.name.nix
 #                    ^ source.nix meta.embedded punctuation.section.embedded.end.nix
-#                     ^ source.nix keyword.operator.nix
-#                      ^ source.nix variable.parameter.name.nix
-#                       ^ source.nix keyword.operator.nix
-#                        ^^ source.nix meta.embedded punctuation.section.embedded.begin.nix
-#                          ^^^ source.nix meta.embedded variable.parameter.name.nix
-#                             ^ source.nix meta.embedded punctuation.section.embedded.end.nix
-#                              ^ source.nix punctuation.terminator.bind.nix
+#                     ^ source.nix
+#                      ^ source.nix keyword.operator.nix
+#                       ^ source.nix
+#                        ^ source.nix variable.parameter.name.nix
+#                         ^ source.nix keyword.operator.nix
+#                          ^^ source.nix meta.embedded punctuation.section.embedded.begin.nix
+#                            ^^^ source.nix meta.embedded variable.parameter.name.nix
+#                               ^ source.nix meta.embedded punctuation.section.embedded.end.nix
+#                                ^ source.nix punctuation.terminator.bind.nix
+>  path = ./a.${foo}/b.${bar};
+#^^ source.nix
+#  ^^^^ source.nix entity.other.attribute-name.multipart.nix
+#      ^ source.nix
+#       ^ source.nix keyword.operator.bind.nix
+#        ^ source.nix
+#         ^^^^ source.nix string.unquoted.path.nix
+#             ^^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.begin.nix
+#               ^^^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                  ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
+#                   ^^^ source.nix string.unquoted.path.nix
+#                      ^^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.begin.nix
+#                        ^^^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                           ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
+#                            ^ source.nix punctuation.terminator.bind.nix
 >  adjacent = [ {}/tmp {}/${key}/foo ];
 #^^ source.nix
 #  ^^^^^^^^ source.nix entity.other.attribute-name.multipart.nix
@@ -102,6 +119,34 @@
 #                                   ^ source.nix
 #                                    ^ source.nix punctuation.definition.list.nix
 #                                     ^ source.nix punctuation.terminator.bind.nix
+>  selected = [ v.${k}/tmp v.${k}/${key}/file ];
+#^^ source.nix
+#  ^^^^^^^^ source.nix entity.other.attribute-name.multipart.nix
+#          ^ source.nix
+#           ^ source.nix keyword.operator.bind.nix
+#            ^ source.nix
+#             ^ source.nix punctuation.definition.list.nix
+#              ^ source.nix
+#               ^ source.nix variable.parameter.name.nix
+#                ^ source.nix keyword.operator.nix
+#                 ^^ source.nix meta.embedded punctuation.section.embedded.begin.nix
+#                   ^ source.nix meta.embedded variable.parameter.name.nix
+#                    ^ source.nix meta.embedded punctuation.section.embedded.end.nix
+#                     ^^^^ source.nix string.unquoted.path.nix
+#                         ^ source.nix
+#                          ^ source.nix variable.parameter.name.nix
+#                           ^ source.nix keyword.operator.nix
+#                            ^^ source.nix meta.embedded punctuation.section.embedded.begin.nix
+#                              ^ source.nix meta.embedded variable.parameter.name.nix
+#                               ^ source.nix meta.embedded punctuation.section.embedded.end.nix
+#                                ^ source.nix string.unquoted.path.nix
+#                                 ^^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.begin.nix
+#                                   ^^^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                                      ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
+#                                       ^^^^^ source.nix string.unquoted.path.nix
+#                                            ^ source.nix
+#                                             ^ source.nix punctuation.definition.list.nix
+#                                              ^ source.nix punctuation.terminator.bind.nix
 >}
 #^ source.nix punctuation.definition.attrset.nix
 >

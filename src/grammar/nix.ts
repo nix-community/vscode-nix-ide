@@ -68,7 +68,7 @@ export const source_nix = {
           include: "#string",
         },
         {
-          include: "#expression-interpolation",
+          include: "#interpolation",
         },
         {
           include: "#with-assert",
@@ -122,7 +122,7 @@ export const source_nix = {
           include: "#string",
         },
         {
-          include: "#expression-interpolation",
+          include: "#interpolation",
         },
         {
           include: "#function-for-sure",
@@ -819,22 +819,6 @@ export const source_nix = {
         },
       ],
     },
-    // In a.${foo}/b.${bar} the slash is division. Handle it here so a path
-    // can still start after an attribute set, as in [ {}/tmp ].
-    "expression-interpolation": {
-      begin: "(?=\\$\\{)",
-      end: "(?!\\$\\{)(/(?![/*]))?",
-      endCaptures: {
-        "1": {
-          name: "keyword.operator.nix",
-        },
-      },
-      patterns: [
-        {
-          include: "#interpolation",
-        },
-      ],
-    },
     interpolation: {
       name: "meta.embedded",
       begin: "\\$\\{",
@@ -927,6 +911,8 @@ export const source_nix = {
           ],
         },
         {
+          // In ./${name}, keep the slash in the path prefix and let
+          // #interpolation parse the expression that follows.
           begin: `~?${pathChar}*(?:/(?:${pathChar}+|(?=\\$\\{)))+`,
           beginCaptures: {
             "0": {

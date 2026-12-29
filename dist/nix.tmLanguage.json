@@ -23,7 +23,7 @@
           "include": "#string"
         },
         {
-          "include": "#expression-interpolation"
+          "include": "#interpolation"
         },
         {
           "include": "#with-assert"
@@ -77,7 +77,7 @@
           "include": "#string"
         },
         {
-          "include": "#expression-interpolation"
+          "include": "#interpolation"
         },
         {
           "include": "#function-for-sure"
@@ -769,20 +769,6 @@
           "name": "comment.line.number-sign.nix",
           "begin": "\\#",
           "end": "$"
-        }
-      ]
-    },
-    "expression-interpolation": {
-      "begin": "(?=\\$\\{)",
-      "end": "(?!\\$\\{)(/(?![/*]))?",
-      "endCaptures": {
-        "1": {
-          "name": "keyword.operator.nix"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#interpolation"
         }
       ]
     },
