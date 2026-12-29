@@ -23,7 +23,7 @@
           "include": "#string"
         },
         {
-          "include": "#interpolation"
+          "include": "#expression-interpolation"
         },
         {
           "include": "#with-assert"
@@ -77,7 +77,7 @@
           "include": "#string"
         },
         {
-          "include": "#interpolation"
+          "include": "#expression-interpolation"
         },
         {
           "include": "#function-for-sure"
@@ -772,6 +772,20 @@
         }
       ]
     },
+    "expression-interpolation": {
+      "begin": "(?=\\$\\{)",
+      "end": "(?!\\$\\{)(/(?![/*]))?",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.operator.nix"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#interpolation"
+        }
+      ]
+    },
     "interpolation": {
       "name": "meta.embedded",
       "begin": "\\$\\{",
@@ -864,7 +878,7 @@
           ]
         },
         {
-          "begin": "~?[a-zA-Z0-9._+-]*(?<!\\})(?:/(?:[a-zA-Z0-9._+-]+|(?=\\$\\{)))+",
+          "begin": "~?[a-zA-Z0-9._+-]*(?:/(?:[a-zA-Z0-9._+-]+|(?=\\$\\{)))+",
           "beginCaptures": {
             "0": {
               "name": "string.unquoted.path.nix"

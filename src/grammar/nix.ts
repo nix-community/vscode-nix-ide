@@ -43,8 +43,6 @@
 //     return target;
 // }
 
-// A path needs a slash before its first interpolation. Outside a path,
-// the slash in a.${foo}/b.${bar} is division.
 const pathChar = "[a-zA-Z0-9._+-]";
 
 export const source_nix = {
@@ -70,7 +68,7 @@ export const source_nix = {
           include: "#string",
         },
         {
-          include: "#interpolation",
+          include: "#expression-interpolation",
         },
         {
           include: "#with-assert",
@@ -124,7 +122,7 @@ export const source_nix = {
           include: "#string",
         },
         {
-          include: "#interpolation",
+          include: "#expression-interpolation",
         },
         {
           include: "#function-for-sure",
@@ -821,6 +819,22 @@ export const source_nix = {
         },
       ],
     },
+    // In a.${foo}/b.${bar} the slash is division. Handle it here so a path
+    // can still start after an attribute set, as in [ {}/tmp ].
+    "expression-interpolation": {
+      begin: "(?=\\$\\{)",
+      end: "(?!\\$\\{)(/(?![/*]))?",
+      endCaptures: {
+        "1": {
+          name: "keyword.operator.nix",
+        },
+      },
+      patterns: [
+        {
+          include: "#interpolation",
+        },
+      ],
+    },
     interpolation: {
       name: "meta.embedded",
       begin: "\\$\\{",
@@ -913,7 +927,7 @@ export const source_nix = {
           ],
         },
         {
-          begin: `~?${pathChar}*(?<!\\})(?:/(?:${pathChar}+|(?=\\$\\{)))+`,
+          begin: `~?${pathChar}*(?:/(?:${pathChar}+|(?=\\$\\{)))+`,
           beginCaptures: {
             "0": {
               name: "string.unquoted.path.nix",
