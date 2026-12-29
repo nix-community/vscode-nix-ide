@@ -1,0 +1,85 @@
+># from https://github.com/nix-community/vscode-nix-ide/issues/196
+#^ source.nix comment.line.number-sign.nix
+# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ source.nix comment.line.number-sign.nix
+>{
+#^ source.nix punctuation.definition.attrset-or-function.nix
+>  absolute = /${foo}.nix;
+#^^ source.nix
+#  ^^^^^^^^ source.nix entity.other.attribute-name.multipart.nix
+#          ^ source.nix
+#           ^ source.nix keyword.operator.bind.nix
+#            ^ source.nix
+#             ^ source.nix string.unquoted.path.nix
+#              ^^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.begin.nix
+#                ^^^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                   ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
+#                    ^^^^ source.nix string.unquoted.path.nix
+#                        ^ source.nix punctuation.terminator.bind.nix
+>  relative = ./${x}-${y};
+#^^ source.nix
+#  ^^^^^^^^ source.nix entity.other.attribute-name.multipart.nix
+#          ^ source.nix
+#           ^ source.nix keyword.operator.bind.nix
+#            ^ source.nix
+#             ^^ source.nix string.unquoted.path.nix
+#               ^^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.begin.nix
+#                 ^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                  ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
+#                   ^ source.nix string.unquoted.path.nix
+#                    ^^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.begin.nix
+#                      ^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                       ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
+#                        ^ source.nix punctuation.terminator.bind.nix
+>  mixed = foo/bar/${baz}/wat;
+#^^ source.nix
+#  ^^^^^ source.nix entity.other.attribute-name.multipart.nix
+#       ^ source.nix
+#        ^ source.nix keyword.operator.bind.nix
+#         ^ source.nix
+#          ^^^^^^^^ source.nix string.unquoted.path.nix
+#                  ^^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.begin.nix
+#                    ^^^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                       ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
+#                        ^^^^ source.nix string.unquoted.path.nix
+#                            ^ source.nix punctuation.terminator.bind.nix
+>  nested = ./prefix${toString (a / b)}.nix;
+#^^ source.nix
+#  ^^^^^^ source.nix entity.other.attribute-name.multipart.nix
+#        ^ source.nix
+#         ^ source.nix keyword.operator.bind.nix
+#          ^ source.nix
+#           ^^^^^^^^ source.nix string.unquoted.path.nix
+#                   ^^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.begin.nix
+#                     ^^^^^^^^ source.nix string.unquoted.path.nix meta.embedded support.function.nix
+#                             ^ source.nix string.unquoted.path.nix meta.embedded
+#                              ^ source.nix string.unquoted.path.nix meta.embedded punctuation.definition.expression.nix
+#                               ^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                                ^ source.nix string.unquoted.path.nix meta.embedded
+#                                 ^ source.nix string.unquoted.path.nix meta.embedded keyword.operator.nix
+#                                  ^ source.nix string.unquoted.path.nix meta.embedded
+#                                   ^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                                    ^ source.nix string.unquoted.path.nix meta.embedded punctuation.definition.expression.nix
+#                                     ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
+#                                      ^^^^ source.nix string.unquoted.path.nix
+#                                          ^ source.nix punctuation.terminator.bind.nix
+>  division = a.${foo}/b.${bar};
+#^^ source.nix
+#  ^^^^^^^^ source.nix entity.other.attribute-name.multipart.nix
+#          ^ source.nix
+#           ^ source.nix keyword.operator.bind.nix
+#            ^ source.nix
+#             ^ source.nix variable.parameter.name.nix
+#              ^ source.nix keyword.operator.nix
+#               ^^ source.nix meta.embedded punctuation.section.embedded.begin.nix
+#                 ^^^ source.nix meta.embedded variable.parameter.name.nix
+#                    ^ source.nix meta.embedded punctuation.section.embedded.end.nix
+#                     ^ source.nix keyword.operator.nix
+#                      ^ source.nix variable.parameter.name.nix
+#                       ^ source.nix keyword.operator.nix
+#                        ^^ source.nix meta.embedded punctuation.section.embedded.begin.nix
+#                          ^^^ source.nix meta.embedded variable.parameter.name.nix
+#                             ^ source.nix meta.embedded punctuation.section.embedded.end.nix
+#                              ^ source.nix punctuation.terminator.bind.nix
+>}
+#^ source.nix punctuation.definition.attrset.nix
+>

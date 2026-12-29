@@ -43,6 +43,10 @@
 //     return target;
 // }
 
+// A path needs a slash before its first interpolation. Outside a path,
+// the slash in a.${foo}/b.${bar} is division.
+const pathChar = "[a-zA-Z0-9._+-]";
+
 export const source_nix = {
   name: "Nix",
   scopeName: "source.nix",
@@ -909,7 +913,7 @@ export const source_nix = {
           ],
         },
         {
-          begin: "(~?[a-zA-Z0-9\\.\\_\\-\\+]*(\\/[a-zA-Z0-9\\.\\_\\-\\+]+)+)",
+          begin: `~?${pathChar}*(?<!\\})(?:/(?:${pathChar}+|(?=\\$\\{)))+`,
           beginCaptures: {
             "0": {
               name: "string.unquoted.path.nix",
@@ -917,6 +921,16 @@ export const source_nix = {
           },
           end: "(?=([\\])};,]|\\b(else|then)\\b))",
           patterns: [
+            {
+              name: "string.unquoted.path.nix",
+              begin: "(?=\\$\\{)",
+              end: `(?!/?(?:${pathChar}|\\$\\{))`,
+              patterns: [
+                {
+                  include: "#interpolation",
+                },
+              ],
+            },
             {
               include: "#expression-cont",
             },
