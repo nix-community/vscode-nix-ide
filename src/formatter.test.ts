@@ -1,16 +1,8 @@
+import "./vscode-mock";
 import { describe, expect, mock, test } from "bun:test";
 import type { CancellationToken, TextDocument } from "vscode";
 
 const formatterInvocations: string[][] = [];
-
-class MockRange {}
-
-mock.module("vscode", () => ({
-  Range: MockRange,
-  TextEdit: { replace: () => ({}) },
-  window: { showErrorMessage: async () => undefined },
-  workspace: { getWorkspaceFolder: () => undefined },
-}));
 
 mock.module("./configuration", () => ({
   config: { formatterPath: ["treefmt", "--stdin", "{file}"] },
