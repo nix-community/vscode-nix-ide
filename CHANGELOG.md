@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.5.14](https://github.com/nix-community/vscode-nix-ide/compare/v0.5.13...v0.5.14) (2026-12-31)
+
+
+### Bug Fixes
+
+* **syntax:** highlight interpolations in Nix paths ([#554](https://github.com/nix-community/vscode-nix-ide/issues/554)) ([efc8f0c](https://github.com/nix-community/vscode-nix-ide/commit/efc8f0c5a3908d6cf20154aa7eb8a6894da8d088))
+
 ### [0.5.13](https://github.com/nix-community/vscode-nix-ide/compare/v0.5.12...v0.5.13) (2026-07-24)
 
 
