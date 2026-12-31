@@ -43,6 +43,8 @@
 //     return target;
 // }
 
+const pathChar = "[a-zA-Z0-9._+-]";
+
 export const source_nix = {
   name: "Nix",
   scopeName: "source.nix",
@@ -909,7 +911,9 @@ export const source_nix = {
           ],
         },
         {
-          begin: "(~?[a-zA-Z0-9\\.\\_\\-\\+]*(\\/[a-zA-Z0-9\\.\\_\\-\\+]+)+)",
+          // In ./${name}, keep the slash in the path prefix and let
+          // #interpolation parse the expression that follows.
+          begin: `~?${pathChar}*(?:/(?:${pathChar}+|(?=\\$\\{)))+`,
           beginCaptures: {
             "0": {
               name: "string.unquoted.path.nix",
@@ -917,6 +921,16 @@ export const source_nix = {
           },
           end: "(?=([\\])};,]|\\b(else|then)\\b))",
           patterns: [
+            {
+              name: "string.unquoted.path.nix",
+              begin: "(?=\\$\\{)",
+              end: `(?!/?(?:${pathChar}|\\$\\{))`,
+              patterns: [
+                {
+                  include: "#interpolation",
+                },
+              ],
+            },
             {
               include: "#expression-cont",
             },

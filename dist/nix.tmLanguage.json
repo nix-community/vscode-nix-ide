@@ -864,7 +864,7 @@
           ]
         },
         {
-          "begin": "(~?[a-zA-Z0-9\\.\\_\\-\\+]*(\\/[a-zA-Z0-9\\.\\_\\-\\+]+)+)",
+          "begin": "~?[a-zA-Z0-9._+-]*(?:/(?:[a-zA-Z0-9._+-]+|(?=\\$\\{)))+",
           "beginCaptures": {
             "0": {
               "name": "string.unquoted.path.nix"
@@ -872,6 +872,16 @@
           },
           "end": "(?=([\\])};,]|\\b(else|then)\\b))",
           "patterns": [
+            {
+              "name": "string.unquoted.path.nix",
+              "begin": "(?=\\$\\{)",
+              "end": "(?!/?(?:[a-zA-Z0-9._+-]|\\$\\{))",
+              "patterns": [
+                {
+                  "include": "#interpolation"
+                }
+              ]
+            },
             {
               "include": "#expression-cont"
             }

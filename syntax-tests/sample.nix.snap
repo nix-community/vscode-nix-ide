@@ -53,11 +53,10 @@
 #         ^ source.nix
 #          ^ source.nix invalid.illegal
 #           ^ source.nix
-#            ^^^^^^^^^^ source.nix string.unquoted.path.nix
-#                      ^ source.nix keyword.operator.nix
-#                       ^^ source.nix meta.embedded punctuation.section.embedded.begin.nix
-#                         ^^^^ source.nix meta.embedded variable.parameter.name.nix
-#                             ^ source.nix meta.embedded punctuation.section.embedded.end.nix
+#            ^^^^^^^^^^^ source.nix string.unquoted.path.nix
+#                       ^^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.begin.nix
+#                         ^^^^ source.nix string.unquoted.path.nix meta.embedded variable.parameter.name.nix
+#                             ^ source.nix string.unquoted.path.nix meta.embedded punctuation.section.embedded.end.nix
 >in b + c
 #^^ source.nix invalid.illegal.reserved.nix
 #  ^ source.nix
